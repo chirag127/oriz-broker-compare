@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://broker-compare.oriz.in/sitemap-index.xml

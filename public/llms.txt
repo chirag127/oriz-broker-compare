@@ -1,0 +1,27 @@
+# oriz Broker Compare
+
+> An interactive, client-side comparison of the real charges of 30 Indian stock
+> brokers — demat AMC, delivery/intraday/F&O brokerage, MTF interest, DP-sell and
+> pledge fees — verified from each broker's own official pricing page.
+
+- Live: https://broker-compare.oriz.in
+- Repo: https://github.com/chirag127/oriz-broker-compare
+
+## What it does
+
+- Filterable/sortable table over a verified 30-broker dataset (data/brokers.json).
+- Filters: ₹0-AMC only, ₹0-delivery only, discount vs full-service, search by name.
+- Sort: by name, by type, by lowest published MTF interest %.
+- Each row expands to all 12 charge fields + source link + verified/unverified badge.
+
+## Important notes
+
+- Statutory charges (STT/CTT, stamp duty, exchange transaction, SEBI turnover, GST)
+  are identical across all brokers — set by regulators/exchanges, not the broker.
+- Rates are time-sensitive; always verify on the broker's own charges page.
+- General information, not investment advice.
+
+## Related reading
+
+- The cheapest Indian broker on ALL charges (2026): https://finance-blog.oriz.in/cheapest-broker-all-charges-india-2026/
+- MTF interest charges — every broker's slab rates: https://finance-blog.oriz.in/mtf-charges-slab-rates-indian-brokers-2026/
