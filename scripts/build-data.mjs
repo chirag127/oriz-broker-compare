@@ -9,10 +9,8 @@ import { fileURLToPath } from 'node:url'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = resolve(__dirname, '..')
 
-const SOURCES = [
-  'C:/Users/C5420321/AppData/Local/Temp/claude/C--g-ws/af09d348-ebb1-460d-bb3d-da7ec4b539ea/tasks/w3s2iygs4.output',
-  'C:/Users/C5420321/AppData/Local/Temp/claude/C--g-ws/af09d348-ebb1-460d-bb3d-da7ec4b539ea/tasks/wuvvrrvif.output',
-]
+// Optional local research outputs, passed as a path-delimited list in BROKER_SOURCES.
+const SOURCES = (process.env.BROKER_SOURCES ?? '').split(process.platform === 'win32' ? ';' : ':').filter(Boolean)
 
 /** Short display name — strip the parenthetical legal-entity suffix. */
 function shortName(raw) {
