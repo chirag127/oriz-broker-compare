@@ -1,3 +1,7 @@
+import { Badge } from '@chirag127/oriz-shell/ui/badge'
+import { Button } from '@chirag127/oriz-shell/ui/button'
+import { Input } from '@chirag127/oriz-shell/ui/input'
+import { Label } from '@chirag127/oriz-shell/ui/label'
 import { useMemo, useState } from 'react'
 import type { Broker, BrokerData } from '../lib/types'
 import './BrokerTable.css'
@@ -16,15 +20,15 @@ function condense(v: string): string {
 function VerifiedBadge({ v }: { v: string }) {
   if (v === 'official') {
     return (
-      <span className="badge badge--ok" title="Verified from the broker’s own official pricing page">
+      <Badge variant="outline" className="badge--ok" title="Verified from the broker’s own official pricing page">
         ✓ official
-      </span>
+      </Badge>
     )
   }
   return (
-    <span className="badge badge--warn" title="Could not be verified on an official page — check the broker’s site">
+    <Badge variant="outline" className="badge--warn" title="Could not be verified on an official page — check the broker’s site">
       ⚠ unverified
-    </span>
+    </Badge>
   )
 }
 
@@ -99,10 +103,10 @@ export default function BrokerTable({ data }: { data: BrokerData }) {
     <section id="compare" className="bt" aria-label="Broker charges comparison">
       <div className="bt-controls">
         <div className="bt-search">
-          <label htmlFor="bt-q" className="sr-only">
+          <Label htmlFor="bt-q" className="sr-only">
             Search brokers by name
-          </label>
-          <input
+          </Label>
+          <Input
             id="bt-q"
             type="search"
             inputMode="search"
@@ -115,39 +119,38 @@ export default function BrokerTable({ data }: { data: BrokerData }) {
 
         <div className="bt-segbtns" role="group" aria-label="Broker type">
           {(['all', 'discount', 'full-service'] as const).map((k) => (
-            <button
+            <Button
               key={k}
               type="button"
-              className={kind === k ? 'is-active' : ''}
+              size="sm"
+              variant={kind === k ? 'default' : 'outline'}
               aria-pressed={kind === k}
               onClick={() => setKind(k)}
             >
               {k === 'all' ? 'All' : k === 'discount' ? 'Discount' : 'Full-service'}
-            </button>
+            </Button>
           ))}
         </div>
 
         <div className="bt-toggles">
-          <label className={zeroAmc ? 'chip is-on' : 'chip'}>
-            <input type="checkbox" checked={zeroAmc} onChange={(e) => setZeroAmc(e.target.checked)} />
+          <Button type="button" size="sm" variant={zeroAmc ? 'default' : 'outline'} aria-pressed={zeroAmc} onClick={() => setZeroAmc((v) => !v)}>
             ₹0 AMC only
-          </label>
-          <label className={zeroDelivery ? 'chip is-on' : 'chip'}>
-            <input type="checkbox" checked={zeroDelivery} onChange={(e) => setZeroDelivery(e.target.checked)} />
+          </Button>
+          <Button type="button" size="sm" variant={zeroDelivery ? 'default' : 'outline'} aria-pressed={zeroDelivery} onClick={() => setZeroDelivery((v) => !v)}>
             ₹0 delivery only
-          </label>
-          <button type="button" className="chip chip--sort" onClick={() => toggleSort('mtf')} aria-pressed={sortKey === 'mtf'}>
+          </Button>
+          <Button type="button" size="sm" variant={sortKey === 'mtf' ? 'default' : 'outline'} onClick={() => toggleSort('mtf')} aria-pressed={sortKey === 'mtf'}>
             Sort by lowest MTF{arrow('mtf')}
-          </button>
+          </Button>
         </div>
       </div>
 
       <p className="bt-count" aria-live="polite">
         Showing <b>{rows.length}</b> of {data.brokers.length} brokers
         {(zeroAmc || zeroDelivery || kind !== 'all' || q) && (
-          <button type="button" className="linkbtn" onClick={reset}>
+          <Button type="button" variant="link" size="sm" onClick={reset}>
             reset filters
-          </button>
+          </Button>
         )}
       </p>
 
@@ -156,23 +159,23 @@ export default function BrokerTable({ data }: { data: BrokerData }) {
           <thead>
             <tr>
               <th scope="col" className="c-broker">
-                <button type="button" onClick={() => toggleSort('broker')}>
+                <Button type="button" variant="ghost" size="xs" onClick={() => toggleSort('broker')}>
                   Broker{arrow('broker')}
-                </button>
+                </Button>
               </th>
               <th scope="col">
-                <button type="button" onClick={() => toggleSort('type')}>
+                <Button type="button" variant="ghost" size="xs" onClick={() => toggleSort('type')}>
                   Type{arrow('type')}
-                </button>
+                </Button>
               </th>
               <th scope="col">AMC</th>
               <th scope="col">Delivery</th>
               <th scope="col">Intraday</th>
               <th scope="col">F&amp;O</th>
               <th scope="col">
-                <button type="button" onClick={() => toggleSort('mtf')}>
+                <Button type="button" variant="ghost" size="xs" onClick={() => toggleSort('mtf')}>
                   MTF interest{arrow('mtf')}
-                </button>
+                </Button>
               </th>
               <th scope="col">DP-sell</th>
               <th scope="col">Promo</th>
@@ -188,7 +191,7 @@ export default function BrokerTable({ data }: { data: BrokerData }) {
             {rows.length === 0 && (
               <tr>
                 <td colSpan={10} className="bt-empty">
-                  No brokers match those filters. <button type="button" className="linkbtn" onClick={reset}>Reset</button>
+                  No brokers match those filters. <Button type="button" variant="link" size="sm" onClick={reset}>Reset</Button>
                 </td>
               </tr>
             )}
@@ -209,7 +212,7 @@ function BrokerRow({ b, open, onToggle }: { b: Broker; open: boolean; onToggle: 
           <VerifiedBadge v={b.verified} />
         </th>
         <td>
-          <span className={b.type === 'discount' ? 'tag tag--disc' : 'tag tag--full'}>{b.type}</span>
+          <Badge variant="secondary" className={b.type === 'discount' ? 'tag--disc' : 'tag--full'}>{b.type}</Badge>
         </td>
         <td className={b.flags.zero_amc ? 'zero' : ''}>
           <Fee value={b.amc} unverified={b.flags.amc_unverified} />
@@ -234,9 +237,9 @@ function BrokerRow({ b, open, onToggle }: { b: Broker; open: boolean; onToggle: 
           <Fee value={b.promo_plan} />
         </td>
         <td className="c-toggle">
-          <button type="button" className="detailbtn" aria-expanded={open} aria-controls={rowId} onClick={onToggle}>
+          <Button type="button" variant="outline" size="sm" aria-expanded={open} aria-controls={rowId} onClick={onToggle}>
             {open ? 'Hide' : 'Details'}
-          </button>
+          </Button>
         </td>
       </tr>
       {open && (
