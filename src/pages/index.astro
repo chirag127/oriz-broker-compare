@@ -1,83 +1,103 @@
 ---
-import Layout from '../layouts/Layout.astro'
 import BrokerTable from '../components/BrokerTable.tsx'
+import PageSidebar from '../components/PageSidebar.astro'
+import Layout from '../layouts/Layout.astro'
 import brokerData from '../../data/brokers.json'
-import '../styles/home.css'
 
 const data = brokerData as import('../lib/types').BrokerData
 const officialCount = data.brokers.filter((b) => b.verified === 'official').length
+const toc = [
+  { id: 'notes', label: 'Before you compare' },
+  { id: 'compare', label: 'Comparison table' },
+  { id: 'reading', label: 'Read the breakdown' },
+  { id: 'how', label: 'How to read this table' },
+]
+const card = 'block h-full rounded-lg border bg-card p-4'
 ---
 
 <Layout>
-  <section class="hero">
-    <span class="hero__eyebrow">broker-compare.oriz.in · {data.brokers.length} brokers · updated {data.generated}</span>
-    <h1>Every Indian broker’s <span class="accent">real</span> charges, compared.</h1>
-    <p class="hero__sub">
-      “Zero brokerage” is only part of the bill. Filter and sort {data.brokers.length} Indian stock brokers
-      on the fees that actually cost you — demat AMC, delivery / intraday / F&amp;O brokerage,
-      MTF interest, and the DP-sell fee no discount broker escapes.
-    </p>
-    <div class="hero__stats">
-      <div><b>{data.brokers.length}</b><span>brokers</span></div>
-      <div><b>{officialCount}</b><span>from official pages</span></div>
-      <div><b>12</b><span>charge fields each</span></div>
-    </div>
-  </section>
+  <div class="flex w-full flex-col lg:flex-row lg:gap-8">
+    <PageSidebar toc={toc} />
+    <article class="min-w-0 flex-1">
+      <div class="space-y-2">
+        <p class="text-sm text-muted-foreground">{data.brokers.length} brokers, updated {data.generated}</p>
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Every Indian broker’s real charges, compared</h1>
+        <p class="text-lg text-muted-foreground">
+          “Zero brokerage” is only part of the bill. Filter and sort {data.brokers.length} Indian stock brokers on the
+          fees that actually cost you: demat AMC, delivery, intraday and F&amp;O brokerage, MTF interest, and the
+          DP-sell fee no discount broker escapes.
+        </p>
+      </div>
 
-  <div class="notes">
-    <p class="note note--statutory">
-      <b>Statutory charges are identical everywhere.</b> STT/CTT, stamp duty, exchange transaction
-      charges, SEBI turnover fee and 18% GST are set by regulators and exchanges — no broker can undercut
-      them. Only the broker-set fees below differ.
-    </p>
-    <p class="note note--time">
-      <b>Rates are time-sensitive.</b> Brokers revise pricing often. Always confirm the current figure on
-      the broker’s own charges page (linked in each row) before you decide.
-    </p>
-    <p class="note note--advice">
-      This is <b>general information, not investment advice</b>, and not a recommendation of any broker.
-    </p>
+      <ul class="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]">
+        <li class={card}><p class="text-3xl font-bold">{data.brokers.length}</p><p class="text-sm text-muted-foreground">brokers</p></li>
+        <li class={card}><p class="text-3xl font-bold">{officialCount}</p><p class="text-sm text-muted-foreground">from official pages</p></li>
+        <li class={card}><p class="text-3xl font-bold">12</p><p class="text-sm text-muted-foreground">charge fields each</p></li>
+      </ul>
+
+      <h2 id="notes" class="mt-8 scroll-mt-4 text-xl font-semibold">Before you compare</h2>
+      <div class="mt-3 grid gap-3">
+        <p class="rounded-lg border border-l-4 border-l-primary bg-card p-3 text-sm">
+          <b>Statutory charges are identical everywhere.</b> STT/CTT, stamp duty, exchange transaction charges, SEBI
+          turnover fee and 18% GST are set by regulators and exchanges. No broker can undercut them. Only the
+          broker-set fees below differ.
+        </p>
+        <p class="rounded-lg border border-l-4 border-l-primary bg-card p-3 text-sm">
+          <b>Rates are time-sensitive.</b> Brokers revise pricing often. Always confirm the current figure on the
+          broker’s own charges page (linked in each row) before you decide.
+        </p>
+        <p class="rounded-lg border bg-muted/40 p-3 text-sm text-muted-foreground">
+          This is <b>general information, not investment advice</b>, and not a recommendation of any broker.
+        </p>
+      </div>
+
+      <BrokerTable data={data} client:load />
+
+      <section id="reading" class="mt-10 scroll-mt-4">
+        <h2 class="text-xl font-semibold">Read the full breakdown</h2>
+        <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
+          <li>
+            <a class={`${card} hover:bg-muted`} href="https://finance-blog.oriz.in/cheapest-broker-all-charges-india-2026/">
+              <p class="text-sm text-muted-foreground">Guide</p>
+              <h3 class="mt-1 text-lg font-semibold">The cheapest Indian broker on ALL charges (2026)</h3>
+              <p class="mt-1 text-sm text-muted-foreground">AMC + MTF interest + delivery brokerage + the DP-sell fee no “zero-brokerage” broker escapes: the verified all-charges master comparison.</p>
+              <p class="mt-2 text-sm font-medium">Read on finance-blog.oriz.in →</p>
+            </a>
+          </li>
+          <li>
+            <a class={`${card} hover:bg-muted`} href="https://finance-blog.oriz.in/mtf-charges-slab-rates-indian-brokers-2026/">
+              <p class="text-sm text-muted-foreground">Guide</p>
+              <h3 class="mt-1 text-lg font-semibold">MTF interest charges: every broker’s slab rates, compared</h3>
+              <p class="mt-1 text-sm text-muted-foreground">The headline “5.99%” MTF rate is a trap. It only applies to the first ₹1 lakh you borrow. What each broker actually charges, slab by slab.</p>
+              <p class="mt-2 text-sm font-medium">Read on finance-blog.oriz.in →</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="how" class="mt-10 scroll-mt-4">
+        <h2 class="text-xl font-semibold">How to read this table</h2>
+        <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))]">
+          <li class={card}>
+            <h3 class="text-lg font-semibold">Verified, or flagged</h3>
+            <p class="mt-1 text-sm text-muted-foreground">Each figure carries a badge. <b>✓ official</b> means it was confirmed on the broker’s own pricing page; <b>⚠ unverified</b> means the page was JS-only or the field wasn’t published. We never fabricate a fee.</p>
+          </li>
+          <li class={card}>
+            <h3 class="text-lg font-semibold">Filters that matter</h3>
+            <p class="mt-1 text-sm text-muted-foreground">Toggle ₹0-AMC and ₹0-delivery, split discount vs full-service, sort by lowest MTF interest, or search by name. All client-side: instant, no tracking.</p>
+          </li>
+          <li class={card}>
+            <h3 class="text-lg font-semibold">MTF is where the teasers hide</h3>
+            <p class="mt-1 text-sm text-muted-foreground">The “MTF interest” column shows the lowest published annual %. Many “as low as” headlines apply only to the top slab. Open a row for the full slab note.</p>
+          </li>
+          <li class={card}>
+            <h3 class="text-lg font-semibold">The fee nobody escapes</h3>
+            <p class="mt-1 text-sm text-muted-foreground">Even at ₹0 delivery brokerage, selling from demat costs a per-scrip <b>DP-sell</b> fee (about ₹10 to ₹20 + GST). Expand any row to see it, pledge charges, and everything else.</p>
+          </li>
+        </ul>
+      </section>
+
+      <p class="mt-10 text-sm text-muted-foreground">General information, not investment advice.</p>
+    </article>
   </div>
-
-  <BrokerTable data={data} client:load />
-
-  <section class="reading">
-    <h2>Read the full breakdown</h2>
-    <div class="reading-grid">
-      <a class="read-card" href="https://finance-blog.oriz.in/cheapest-broker-all-charges-india-2026/">
-        <span class="read-kicker">Guide</span>
-        <h3>The cheapest Indian broker on ALL charges (2026)</h3>
-        <p>AMC + MTF interest + delivery brokerage + the DP-sell fee no “zero-brokerage” broker escapes — the verified all-charges master comparison.</p>
-        <span class="read-more">Read on finance-blog.oriz.in →</span>
-      </a>
-      <a class="read-card" href="https://finance-blog.oriz.in/mtf-charges-slab-rates-indian-brokers-2026/">
-        <span class="read-kicker">Guide</span>
-        <h3>MTF interest charges: every broker’s slab rates, compared</h3>
-        <p>The headline “5.99%” MTF rate is a trap — it only applies to the first ₹1 lakh you borrow. What each broker actually charges, slab by slab.</p>
-        <span class="read-more">Read on finance-blog.oriz.in →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="how">
-    <h2>How to read this table</h2>
-    <div class="how-grid">
-      <article class="how-card">
-        <h3>Verified, or flagged</h3>
-        <p>Each figure carries a badge. <b>✓ official</b> means it was confirmed on the broker’s own pricing page; <b>⚠ unverified</b> means the page was JS-only or the field wasn’t published — we never fabricate a fee.</p>
-      </article>
-      <article class="how-card">
-        <h3>Filters that matter</h3>
-        <p>Toggle ₹0-AMC and ₹0-delivery, split discount vs full-service, sort by lowest MTF interest, or search by name. All client-side — instant, no tracking.</p>
-      </article>
-      <article class="how-card">
-        <h3>MTF is where the teasers hide</h3>
-        <p>The “MTF interest” column shows the lowest published annual %. Many “as low as” headlines apply only to the top slab — open a row for the full slab note.</p>
-      </article>
-      <article class="how-card">
-        <h3>The fee nobody escapes</h3>
-        <p>Even at ₹0 delivery brokerage, selling from demat costs a per-scrip <b>DP-sell</b> fee (~₹10–₹20 + GST). Expand any row to see it, pledge charges, and everything else.</p>
-      </article>
-    </div>
-  </section>
 </Layout>

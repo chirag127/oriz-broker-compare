@@ -1,0 +1,35 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+
+:root {
+  --bc-surface: var(--card);
+  --bc-surface-2: var(--muted);
+  --bc-fg: var(--foreground);
+  --bc-muted: var(--muted-foreground);
+  --bc-border: var(--border);
+  --bc-border-strong: color-mix(in oklab, var(--foreground) 22%, transparent);
+  --bc-accent: var(--primary);
+  --bc-accent-fg: var(--primary-foreground);
+  --bc-accent-soft: var(--secondary);
+  --bc-gold: #8a5a12;
+  --bc-gold-soft: #fbf1dd;
+  --bc-free: #157a4d;
+  --bc-free-soft: #e2f3ea;
+  --bc-warn: #9a5b00;
+  --bc-warn-soft: #fbeecf;
+  --bc-radius: 0.75rem;
+  --bc-radius-sm: 0.5rem;
+  --bc-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+.dark {
+  --bc-gold: #e8b053;
+  --bc-gold-soft: #2a2113;
+  --bc-free: #58d69a;
+  --bc-free-soft: #10261b;
+  --bc-warn: #e8b053;
+  --bc-warn-soft: #2a2113;
+  --bc-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+html { font-size: 18px; }
+body { font-family: var(--font-sans); line-height: 1.6; }
+article p, article li { max-width: 70ch; }

@@ -1,75 +1,31 @@
 ---
-import '../styles/theme.css'
+import '~/styles/global.css'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
 
 interface Props {
   title?: string
   description?: string
 }
 const {
-  title = 'oriz Broker Compare — every Indian broker’s real charges, compared',
-  description =
-    'Filter and sort 30 Indian stock brokers on the charges that actually cost you: AMC, delivery/intraday/F&O brokerage, MTF interest, DP-sell and pledge fees. Verified from official pricing pages. General info, not investment advice.',
+  title = 'Oriz Broker Compare: every Indian broker’s real charges, compared',
+  description = 'Filter and sort 30 Indian stock brokers on the charges that actually cost you: AMC, delivery/intraday/F&O brokerage, MTF interest, DP-sell and pledge fees. Verified from official pricing pages. General info, not investment advice.',
 } = Astro.props
-const canonical = 'https://broker-compare.oriz.in'
+const guide = 'https://finance-blog.oriz.in/cheapest-broker-all-charges-india-2026/'
+const nav = [
+  { label: 'Compare', href: '/#compare' },
+  { label: 'Guide', href: guide },
+  { label: 'GitHub', href: 'https://github.com/chirag127/oriz-broker-compare' },
+]
+const more = [
+  { label: 'Source (MIT)', href: 'https://github.com/chirag127/oriz-broker-compare' },
+  { label: 'chirag@oriz.in', href: 'mailto:chirag@oriz.in' },
+]
 ---
-
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={canonical} />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#3d3fb8" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="wrap bar">
-        <a class="brand" href="/" aria-label="oriz Broker Compare home">
-          <svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
-            <rect x="7" y="17" width="4" height="8" rx="1.2" fill="var(--accent)" />
-            <rect x="14" y="12" width="4" height="13" rx="1.2" fill="var(--gold)" />
-            <rect x="21" y="8" width="4" height="17" rx="1.2" fill="var(--free)" />
-          </svg>
-          <span class="wordmark"><b>broker</b><span class="dim">·compare</span></span>
-        </a>
-        <nav>
-          <a href="#compare">Compare</a>
-          <a href="https://finance-blog.oriz.in/cheapest-broker-all-charges-india-2026/">Guide</a>
-          <a href="https://github.com/chirag127/oriz-broker-compare" rel="noopener">GitHub</a>
-        </nav>
-      </div>
-    </header>
-
-    <main class="wrap">
-      <slot />
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap cols">
-        <span>Part of the <a href="https://oriz.in">oriz</a> family</span>
-        <span aria-hidden="true">·</span>
-        <a href="https://github.com/chirag127/oriz-broker-compare" rel="noopener">Source (MIT)</a>
-        <span aria-hidden="true">·</span>
-        <a href="mailto:chirag@oriz.in">chirag@oriz.in</a>
-        <span aria-hidden="true">·</span>
-        <span>General information, not investment advice.</span>
-      </div>
-    </footer>
-  </body>
-</html>
+<Base title={title} description={description} siteName="Oriz Broker Compare" siteUrl="https://broker-compare.oriz.in">
+  <link slot="head" rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <Header slot="header" name="Oriz Broker Compare" homeHref="/" badge="BRK" section="Brokers" nav={nav} />
+  <slot />
+  <Footer slot="footer" name="Oriz Broker Compare" blurb="All charges of 30 Indian stock brokers, sourced from their own pricing pages." sectionTitle="Brokers" links={nav} more={more} credit="General information, not investment advice." />
+</Base>
