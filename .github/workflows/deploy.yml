@@ -1,18 +1,13 @@
 name: deploy
 
 # Rebuild + redeploy the Astro site to Cloudflare Pages whenever the site or the
-# broker data JSON changes. The Astro app lives at the repo ROOT (no web/ subdir).
+# broker data JSON changes. The Astro app lives at the site/ subdir.
 
 on:
   push:
     branches: [main]
     paths:
-      - 'data/**'
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/**'
-      - 'astro.config.mjs'
-      - 'package.json'
+      - 'site/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -32,11 +27,13 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-          cache-dependency-path: package-lock.json
+          cache-dependency-path: site/package-lock.json
 
       - run: npm ci || npm install --no-audit --no-fund
+        working-directory: site
 
       - run: npm run build
+        working-directory: site
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
@@ -46,4 +43,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=oriz-broker-compare
+          command: pages deploy site/dist --project-name=oriz-broker-compare
