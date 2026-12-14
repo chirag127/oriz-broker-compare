@@ -26,13 +26,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: site/package-lock.json
+          cache: 'pnpm'
+          cache-dependency-path: site/pnpm-lock.yaml
 
-      - run: npm ci || npm install --no-audit --no-fund
+      - run: npm i -g pnpm
+
+      - run: pnpm install
         working-directory: site
 
-      - run: npm run build
+      - run: pnpm build
         working-directory: site
 
       - name: Deploy to Cloudflare Pages
